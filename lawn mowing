@@ -1,0 +1,75 @@
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { CheckCircle, Phone } from "lucide-react";
+import { motion } from "framer-motion";
+
+export default function LawnMowingWebsite() {
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-green-50 to-white text-gray-800">
+      {/* Hero Section */}
+      <section className="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-10 items-center">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">Blades & Panes</h1>
+          <p className="text-xl mb-6">Reliable Lawn Mowing & Outdoor Care in Cambridge</p>
+          <p className="mb-8 text-gray-600">Affordable, tidy, and on-time lawn mowing for homes and rentals. We leave your lawn clean and sharp — every time.</p>
+          <Button className="rounded-2xl px-6 py-6 text-lg">
+            <Phone className="mr-2" /> Get a Free Quote
+          </Button>
+        </motion.div>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}>
+          <img
+            src="https://images.unsplash.com/photo-1599685315640-9ceab6b4c0b1"
+            alt="Freshly mowed lawn"
+            className="rounded-2xl shadow-lg"
+          />
+        </motion.div>
+      </section>
+
+      {/* Services */}
+      <section className="bg-white py-20">
+        <div className="max-w-6xl mx-auto px-6">
+          <h2 className="text-3xl font-bold mb-10 text-center">Our Services</h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {["Lawn Mowing", "Edge Trimming", "Clipping Removal"].map((service) => (
+              <Card key={service} className="rounded-2xl shadow-sm">
+                <CardContent className="p-6">
+                  <CheckCircle className="text-green-600 mb-4" />
+                  <h3 className="text-xl font-semibold mb-2">{service}</h3>
+                  <p className="text-gray-600">Professional equipment and clean results every visit.</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us */}
+      <section className="py-20 bg-green-50">
+        <div className="max-w-6xl mx-auto px-6">
+          <h2 className="text-3xl font-bold mb-10 text-center">Why Choose Blades & Panes?</h2>
+          <div className="grid md:grid-cols-4 gap-6 text-center">
+            {["Affordable Pricing", "Friendly Local Service", "Reliable Scheduling", "Cambridge Based"].map((item) => (
+              <div key={item} className="p-6 bg-white rounded-2xl shadow-sm">
+                <p className="font-semibold">{item}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Call to Action */}
+      <section className="py-20 text-center">
+        <h2 className="text-3xl font-bold mb-4">Need Your Lawn Done?</h2>
+        <p className="mb-8 text-gray-600">Message or call today and get a fast, free quote.</p>
+        <Button className="rounded-2xl px-8 py-6 text-lg">
+          <Phone className="mr-2" /> Contact Us
+        </Button>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-gray-300 py-6 text-center">
+        <p>© {new Date().getFullYear()} Blades & Panes • Cambridge, NZ</p>
+      </footer>
+    </div>
+  );
+}
